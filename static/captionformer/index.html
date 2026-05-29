@@ -26,9 +26,9 @@ Spatio-Temporal Objects">
   <!-- TODO: Same as description above -->
   <meta property="og:description" content="We generate object-level synthetic captions using VLM, and propose two synthetic datasets LVIScap and LV-VISCap on which we train CaptionFormer, the first end-to-end model to jointly detect, segment, track and caption objects in a video.">
   <!-- TODO: Replace with your actual website URL -->
-  <meta property="og:url" content="https://www.gabriel.fiastre.fr/maskcaptioner/">
+  <meta property="og:url" content="https://www.gabriel.fiastre.fr/captionformer/">
   <!-- TODO: Create a 1200x630px preview image and update path -->
-  <meta property="og:image" content="https://www.gabriel.fiastre.fr/maskcaptioner/static/images/example_microscope_cropped_for_gif.gif">
+  <meta property="og:image" content="https://www.gabriel.fiastre.fr/captionformer/static/images/example_microscope_cropped_for_gif.gif">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="CaptionFormer - Research Preview">
@@ -56,7 +56,7 @@ Spatio-Temporal Objects">
   <!-- TODO: Same as description above -->
   <meta name="twitter:description" content="We generate object-level synthetic captions using VLM, and propose two synthetic datasets LVIScap and LV-VISCap on which we train CaptionFormer, the first end-to-end model to jointly detect, segment, track and caption objects in a video.">
   <!-- TODO: Same as social preview image above -->
-  <meta name="twitter:image" content="https://www.gabriel.fiastre.fr/maskcaptioner/static/images/example_microscope_cropped_for_gif.gif">
+  <meta name="twitter:image" content="https://www.gabriel.fiastre.fr/captionformer/static/images/example_microscope_cropped_for_gif.gif">
   <meta name="twitter:image:alt" content="CaptionFormer - Research Preview">
 
   <!-- Academic/Research Specific -->
@@ -149,8 +149,8 @@ Spatio-Temporal Objects",
       "@type": "Organization",
       "name": "CONFERENCE_OR_JOURNAL_NAME"
     },
-    "url": "https://www.gabriel.fiastre.fr/maskcaptioner/",
-    "image": "https://www.gabriel.fiastre.fr/maskcaptioner/static/images/example_microscope_cropped_for_gif.gif",
+    "url": "https://www.gabriel.fiastre.fr/captionformer/",
+    "image": "https://www.gabriel.fiastre.fr/captionformer/static/images/example_microscope_cropped_for_gif.gif",
     "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
     "abstract": "FULL_ABSTRACT_TEXT_HERE",
     "citation": "BIBTEX_CITATION_HERE",
@@ -158,7 +158,7 @@ Spatio-Temporal Objects",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "mainEntity": {
       "@type": "WebPage",
-      "@id": "https://www.gabriel.fiastre.fr/maskcaptioner/"
+      "@id": "https://www.gabriel.fiastre.fr/captionformer/"
     },
     "about": [
       {
@@ -180,7 +180,7 @@ Spatio-Temporal Objects",
     "@type": "Organization",
     "name": "Inria Paris",
     "url": "https://www.inria.fr/",
-    "logo": "https://www.gabriel.fiastre.fr/maskcaptioner/static/images/logo_INRIA.png",
+    "logo": "https://www.gabriel.fiastre.fr/captionformer/static/images/logo_INRIA.png",
     "sameAs": [
       "https://twitter.com/YOUR_TWITTER_HANDLE",
       "https://github.com/gabfstr"
@@ -308,7 +308,7 @@ Spatio-Temporal Objects</h1>
       <div id="results-carousel" class="carousel results-carousel">
        <div class="item" style="margin-top: 0rem;">
         <!-- <img src="static/images/final_annotation_loop_reduced_nobg.png" alt="Annotation loop diagram" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;" /> -->
-        <img src="static/images/captionformer_annotation_loop_nobg.png" alt="Annotation loop diagram" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;" />
+        <img src="static/images/annotation_loop_clean_transparent.png" alt="Annotation loop diagram" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;" />
         <h2 class="subtitle has-text-centered" >
           Our CaptionFormer data annotation pipeline. We use this pipeline to generate the LVISCap and LV-VISCap datasets, which serve to train CaptionFormer.
           To generate object-level captions, we feed both a visual prompt and a text prompt to a VLM (Gemini 2.0 flash). 
@@ -346,23 +346,44 @@ Spatio-Temporal Objects</h1>
 
 
 
-<!-- SOTA comparison figure -->
+<!-- Quantitative results -->
 <section class="hero is-small">
-  <div class="container is-max-desktop">
-    <div class="hero-body">
-      <h2 class="title is-3 has-text-centered" style="margin-top: 1rem; margin-bottom: 0rem;">Comparison with State Of The Art</h2>
-      <div class="item" style="margin-bottom: 2rem;">
-        <!-- SOTA comparison image (add your file at static/images/model_architecture.png) -->
-      <!-- <img src="static/images/tables_1_2_3_wc.png" alt="SOTA comparison" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;" /> -->
-      <img src="static/images/captionformer_tables_1-2-3_wc_v1.png" alt="SOTA comparison" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;" />
-        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;" >
-          CaptionFormer achieves state of the art DVOC results on the VidSTG, VLN and BenSMOT benchmarks with pre-training on our LVIScap and LV-VIScap datasets.
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered" style="margin-top: 1rem; margin-bottom: 0rem;">Quantitative results</h2>
+      <div id="quant-carousel" class="carousel results-carousel">
+        <div class="item" style="margin-top: 0rem;">
+          <img src="static/images/data_pct_plot.png" alt="CapA versus the percentage of LVISCap captions used for training" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;" />
+          <h2 class="subtitle has-text-centered">
+            <strong>Our data helps!</strong> Captioning performance (CapA) scales log-linearly with the amount of our synthetic LVISCap captions used for training, highlighting the value of our generated data.
+          </h2>
+        </div>
+        <div class="item" style="margin-top: 0rem;">
+          <img src="static/images/tables_clean.png" alt="Comparison with the state of the art on VidSTG, VLN and BenSMOT" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;" />
+          <h2 class="subtitle has-text-centered">
+            CaptionFormer achieves state of the art DVOC results on the VidSTG, VLN and BenSMOT benchmarks with pre-training on our LVIScap and LV-VIScap datasets.
+          </h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End quantitative results -->
+
+<!-- Qualitative example -->
+<section class="hero is-light">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="item" style="margin-top: 2rem; margin-bottom: 3.5rem;">
+        <img src="static/images/example_octopus.png" alt="Qualitative result on LV-VIS: an octopus in a glass bowl with predicted per-object captions" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;" />
+        <h2 class="subtitle has-text-centered" style="margin-top: 1rem;">
+          Qualitative result on LV-VIS. CaptionFormer is the first end-to-end model to produce (mask, box, caption) trajectories for all objects in a video.
         </h2>
       </div>
     </div>
   </div>
 </section>
-<!-- End model architecture figure -->
+<!-- End qualitative example -->
 
 <!--BibTex citation -->
   <section class="section" id="BibTeX">
@@ -435,7 +456,7 @@ Spatio-Temporal Objects</h1>
   
 <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
 <!-- Default Statcounter code for CaptionFormer
-https://www.gabriel.fiastre.fr/maskcaptioner/ -->
+https://www.gabriel.fiastre.fr/captionformer/ -->
 <script type="text/javascript">
 var sc_project=13176650; 
 var sc_invisible=1; 
