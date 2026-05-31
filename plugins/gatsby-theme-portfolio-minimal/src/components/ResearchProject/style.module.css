@@ -19,7 +19,7 @@
 
 .ResearchProject .Details .Title {
     margin-top: 0;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.25rem;
     font-size: 1.25rem;
     line-height: 1.55rem;
     font-weight: 700;
@@ -101,42 +101,37 @@
 
 .ResearchProject .ImageWrapper {
     position: relative;
+    box-sizing: border-box;
     width: 100%;
     max-width: 30rem;
-    height: 15rem;
-    padding: 0.75rem;
-    background-color: var(--card-background-color);
-    border-radius: var(--border-radius);
-    box-shadow: 0 0 2.5rem var(--box-shadow-color);
+    border-radius: 0.4rem;
     overflow: hidden;
     transition: all 0.3s ease-out;
 }
 
 .ResearchProject .ImageWrapper:hover {
     transform: translate3d(0px, -0.125rem, 0px);
-    box-shadow: 0 0 2.5rem var(--box-shadow-hover-color);
 }
 
 .ResearchProject .ImageInner {
+    display: block;
     width: 100%;
-    height: 100%;
-    border-radius: var(--border-radius);
+    border-radius: 0.4rem;
 }
 
 .ResearchProject .Image {
-    border-radius: var(--border-radius);
+    border-radius: 0.4rem;
 }
 
 .ResearchProject .HoverGif {
     position: absolute;
     top: 0;
     left: 0;
+    box-sizing: border-box;
     width: 100%;
     height: 100%;
-    padding: 0.75rem;
-    object-fit: contain;
-    background-color: var(--card-background-color);
-    border-radius: var(--border-radius);
+    object-fit: cover;
+    border-radius: 0.4rem;
     opacity: 0;
     transition: opacity 0.3s ease-out;
     pointer-events: none;
@@ -153,22 +148,19 @@
         max-width: 62.5rem;
         margin-bottom: 5rem;
         flex-direction: row;
-        gap: 3rem;
+        gap: 1.5rem;
     }
     .ResearchProject .Details {
         margin-top: 0;
         flex: 1 1 auto;
         max-width: none;
     }
-    /* Image column capped at 30% of the content width (sizes the flex item,
+    /* Image column = ~38% of the content width (sizes the flex item,
        whether the image is wrapped in a link or not). */
     .ResearchProject .ImageLink,
     .ResearchProject > .ImageWrapper {
-        flex: 0 0 30%;
-        max-width: 30%;
-    }
-    .ResearchProject .ImageWrapper {
-        height: 12rem;
+        flex: 0 0 38%;
+        max-width: 38%;
     }
 }
 

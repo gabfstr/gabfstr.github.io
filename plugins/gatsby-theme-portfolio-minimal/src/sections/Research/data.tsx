@@ -18,7 +18,9 @@ export const useLocalDataSource = (): ResearchSectionQueryResult => {
                         visible
                         title
                         venue
-                        hoverGif
+                        hoverGif {
+                            publicURL
+                        }
                         bibtex
                         authors {
                             name

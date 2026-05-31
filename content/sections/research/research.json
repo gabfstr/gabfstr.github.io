@@ -10,12 +10,12 @@
       ],
       "venue": "CVPR 2026",
       "image": {
-        "src": "../../images/captionformer_teaser.png",
+        "src": "../../images/teaser_captionformer_final.png",
         "alt": "CaptionFormer architecture overview",
         "objectFit": "contain",
         "linkTo": "/captionformer/"
       },
-      "hoverGif": "/captionformer/static/images/example_microscope_cropped_for_gif.gif",
+      "hoverGif": "../../images/teaser_captionformer_gif_final.gif",
       "links": [
         { "label": "arXiv", "url": "https://arxiv.org/abs/2510.14904" },
         { "label": "Project Page", "url": "/captionformer/" },

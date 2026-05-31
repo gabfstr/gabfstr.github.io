@@ -22,7 +22,7 @@ export interface ResearchProject {
     authors?: Author[];
     venue?: string;
     image: ImageObject & { linkTo?: string };
-    hoverGif?: string;
+    hoverGif?: { publicURL: string | null } | null;
     links?: ResearchLink[];
     bibtex?: string;
     visible: boolean;
@@ -36,6 +36,7 @@ interface ResearchProjectProps {
 export function ResearchProject(props: ResearchProjectProps): React.ReactElement {
     const isDesktopBreakpoint = useMediaQuery('(min-width: 992px)');
     const { title, authors, venue, image, hoverGif, links, bibtex } = props.data;
+    const hoverGifUrl = hoverGif?.publicURL || undefined;
 
     const [showBibtex, setShowBibtex] = React.useState(false);
     const [copied, setCopied] = React.useState(false);
@@ -74,8 +75,8 @@ export function ResearchProject(props: ResearchProjectProps): React.ReactElement
                     alt={image.alt || `Research project ${title}`}
                 />
             )}
-            {hoverGif && (
-                <img className={classes.HoverGif} src={hoverGif} alt={image.alt || title} loading="lazy" />
+            {hoverGifUrl && (
+                <img className={classes.HoverGif} src={hoverGifUrl} alt={image.alt || title} loading="lazy" />
             )}
         </div>
     );
