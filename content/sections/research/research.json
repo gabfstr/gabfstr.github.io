@@ -1,0 +1,27 @@
+{
+  "projects": [
+    {
+      "visible": true,
+      "title": "CaptionFormer: Learning to Jointly Segment and Caption Object Trajectories in Videos",
+      "authors": [
+        { "name": "Gabriel Fiastre", "link": "https://www.gabriel.fiastre.fr", "highlight": true },
+        { "name": "Antoine Yang", "link": "https://antoyang.github.io/" },
+        { "name": "Cordelia Schmid", "link": "https://cordeliaschmid.github.io/" }
+      ],
+      "venue": "CVPR 2026",
+      "image": {
+        "src": "../../images/captionformer_teaser.png",
+        "alt": "CaptionFormer architecture overview",
+        "objectFit": "contain",
+        "linkTo": "/captionformer/"
+      },
+      "hoverGif": "/captionformer/static/images/example_microscope_cropped_for_gif.gif",
+      "links": [
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2510.14904" },
+        { "label": "Project Page", "url": "/captionformer/" },
+        { "label": "Code", "url": "https://github.com/gabfstr/CaptionFormer" }
+      ],
+      "bibtex": "@inproceedings{fiastre2026captionformer,\n  title     = {CaptionFormer: Learning to Jointly Segment and Caption Object Trajectories in Videos},\n  author    = {Gabriel Fiastre and Antoine Yang and Cordelia Schmid},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year      = {2026}\n}"
+    }
+  ]
+}

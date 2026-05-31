@@ -10,10 +10,6 @@
 }
 
 @media (min-width: 768px) {
-    .Teaching {
-        flex-direction: row;
-        justify-content: space-between;
-    }
     .Teaching .Description {
         margin-right: 3rem;
     }

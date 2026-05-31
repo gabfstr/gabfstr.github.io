@@ -4,109 +4,287 @@
     justify-content: flex-end;
     align-items: center;
     white-space: normal;
-    margin-top: 3rem;
-    margin-bottom: 2rem;
-    flex-shrink: 0;
-    padding-right: 2.5rem;
-    max-width: 20rem;
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+    width: 100%;
 }
 
 .ResearchProject .Details {
     width: 100%;
-    max-width: 25rem;
+    max-width: 30rem;
     display: flex;
     flex-direction: column;
-    margin-top: 3rem;
-}
-
-.ResearchProject .Details .Category {
-    font-size: 0.875rem;
-    line-height: 1rem;
-    text-transform: uppercase;
-    letter-spacing: +1px;
+    margin-top: 2rem;
 }
 
 .ResearchProject .Details .Title {
-    margin-top: 0.625rem;
-    margin-bottom: 0.625rem;
-    font-size: 1.375rem;
-    line-height: 1.625rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    line-height: 1.55rem;
     font-weight: 700;
+    color: var(--primary-color);
 }
 
-.ResearchProject .Details .Tags {
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: 1.5rem;
-    line-height: 1.2rem;
+.ResearchProject .Details .Title .TitleLink {
+    color: var(--primary-color);
+    transition: color 0.2s ease-out;
 }
 
-.ResearchProject .Details .Tags span {
-    margin-right: 1rem;
-    margin-bottom: 1rem;
+.ResearchProject .Details .Title .TitleLink:hover {
+    color: var(--text-color);
+    text-decoration: underline;
+}
+
+.ResearchProject .Details .Authors {
+    margin-bottom: 0.4rem;
+    line-height: 1.5rem;
+    color: var(--text-color);
+}
+
+.ResearchProject .Details .Author,
+.ResearchProject .Details .AuthorHighlight {
+    color: var(--text-color);
+}
+
+.ResearchProject .Details a.Author:hover,
+.ResearchProject .Details a.AuthorHighlight:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.ResearchProject .Details .Venue {
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--subtext-color);
+    margin-bottom: 1.1rem;
 }
 
 .ResearchProject .Details .Links {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-start;
     align-items: center;
+    margin-top: 0.25rem;
+}
+
+.ResearchProject .Details .LinkPill {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 0.6rem;
+    margin-bottom: 0.6rem;
+    padding: 0.35rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    line-height: 1.5;
+    box-sizing: border-box;
+    color: var(--primary-color);
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: all 0.25s ease-out;
+}
+
+.ResearchProject .Details .LinkPill:hover {
+    color: var(--background-color);
+    background-color: var(--primary-color);
+    text-decoration: none;
+}
+
+.ResearchProject .ImageLink {
+    display: block;
     width: 100%;
-    margin-top: 1rem;
+    max-width: 30rem;
 }
 
-.ResearchProject .Details .Links a {
-    display: inline-block;
-    margin-right: 2rem;
-}
-
-.ResearchProject .Details .Links svg {
-    width: 1.3rem;
-    height: 1.3rem;
-    transition: all 0.3s ease-out;
-}
-
-.ResearchProject .Details .Links svg:hover {
-    fill: var(--primary-color);
-}
-
-.ResearchProject .ResearchProjectImageWrapper {
+.ResearchProject .ImageWrapper {
+    position: relative;
     width: 100%;
-    max-width: 25rem;
+    max-width: 30rem;
     height: 15rem;
+    padding: 0.75rem;
+    background-color: var(--card-background-color);
     border-radius: var(--border-radius);
     box-shadow: 0 0 2.5rem var(--box-shadow-color);
+    overflow: hidden;
     transition: all 0.3s ease-out;
 }
 
-.ResearchProject .ResearchProjectImageWrapper:hover {
+.ResearchProject .ImageWrapper:hover {
     transform: translate3d(0px, -0.125rem, 0px);
     box-shadow: 0 0 2.5rem var(--box-shadow-hover-color);
 }
 
-.ResearchProject .ResearchProjectImage {
+.ResearchProject .ImageInner {
+    width: 100%;
+    height: 100%;
     border-radius: var(--border-radius);
 }
 
-@media (min-width: 480px) {
-    .ResearchProject {
-        max-width: 25rem;
-        padding-right: 5rem;
-    }
+.ResearchProject .Image {
+    border-radius: var(--border-radius);
+}
+
+.ResearchProject .HoverGif {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem;
+    object-fit: contain;
+    background-color: var(--card-background-color);
+    border-radius: var(--border-radius);
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+    pointer-events: none;
+}
+
+.ResearchProject .ImageWrapper:hover .HoverGif {
+    opacity: 1;
 }
 
 @media (min-width: 992px) {
     .ResearchProject {
         justify-content: space-between;
-        flex-shrink: 1;
+        align-items: center;
         max-width: 62.5rem;
-        margin-bottom: 8rem;
-        padding-right: 0;
+        margin-bottom: 5rem;
         flex-direction: row;
+        gap: 3rem;
     }
     .ResearchProject .Details {
         margin-top: 0;
+        flex: 1 1 auto;
+        max-width: none;
     }
-    .ResearchProject .ResearchProjectImageWrapper {
-        height: 18.75rem;
+    /* Image column capped at 30% of the content width (sizes the flex item,
+       whether the image is wrapped in a link or not). */
+    .ResearchProject .ImageLink,
+    .ResearchProject > .ImageWrapper {
+        flex: 0 0 30%;
+        max-width: 30%;
+    }
+    .ResearchProject .ImageWrapper {
+        height: 12rem;
+    }
+}
+
+/* BibTeX popup */
+.ModalBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background-color: rgba(0, 0, 0, 0.55);
+    animation: researchModalFade 0.15s ease-out;
+}
+
+.Modal {
+    width: 100%;
+    max-width: 54rem;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--card-background-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 0.5rem 2.5rem rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* Dark mode: lift the popup off the near-black background with a dark gray. */
+:global(body[data-theme='darkTheme']) .Modal {
+    background-color: #282828;
+}
+
+/* Dark mode: replace the purple accent divider/hover with the dark background color. */
+:global(body[data-theme='darkTheme']) .ModalHeader {
+    border-bottom-color: var(--background-color);
+}
+
+:global(body[data-theme='darkTheme']) .ModalClose:hover {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+.ModalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--secondary-color);
+}
+
+.ModalTitle {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.ModalActions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.CopyButton {
+    padding: 0.3rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: var(--background-color);
+    background-color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease-out;
+}
+
+.CopyButton:hover {
+    opacity: 0.85;
+}
+
+.ModalClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--subtext-color);
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease-out;
+}
+
+.ModalClose:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.BibtexPre {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    overflow: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-color);
+    white-space: pre;
+}
+
+@keyframes researchModalFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
     }
 }

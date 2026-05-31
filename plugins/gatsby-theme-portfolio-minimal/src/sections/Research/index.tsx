@@ -1,22 +1,20 @@
 import React from 'react';
 import { Animation } from '../../components/Animation';
 import { Section } from '../../components/Section';
+import { ResearchProject } from '../../components/ResearchProject';
 import { useLocalDataSource } from './data';
 import { PageSection } from '../../types';
-import * as classes from './style.module.css';
 
 export function ResearchSection(props: PageSection): React.ReactElement {
     const response = useLocalDataSource();
-    const html = response.allResearchMarkdown.sections[0].html;
+    const projects = (response.allResearchJson.nodes[0]?.projects ?? []).filter((project) => project.visible);
 
     return (
         <Animation type="fadeUp">
             <Section anchor={props.sectionId} heading={props.heading}>
-                <div className={classes.row}>
-                    <div className={classes.col}>
-                        <div className="research-content" dangerouslySetInnerHTML={{ __html: html || '' }} />
-                    </div>
-                </div>
+                {projects.map((project, key) => (
+                    <ResearchProject key={key} index={key} data={project} />
+                ))}
             </Section>
         </Animation>
     );

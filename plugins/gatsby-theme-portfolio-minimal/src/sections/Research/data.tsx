@@ -1,9 +1,10 @@
 import { graphql, useStaticQuery } from 'gatsby';
+import { ResearchProject } from '../../components/ResearchProject';
 
 interface ResearchSectionQueryResult {
-    allResearchMarkdown: {
-        sections: {
-            html: string;
+    allResearchJson: {
+        nodes: {
+            projects: ResearchProject[];
         }[];
     };
 }
@@ -11,9 +12,34 @@ interface ResearchSectionQueryResult {
 export const useLocalDataSource = (): ResearchSectionQueryResult => {
     return useStaticQuery(graphql`
         query ResearchSectionQuery {
-            allResearchMarkdown: allMarkdownRemark(filter: { fileAbsolutePath: { regex: "/sections/research/" } }) {
-                sections: nodes {
-                    html
+            allResearchJson {
+                nodes {
+                    projects {
+                        visible
+                        title
+                        venue
+                        hoverGif
+                        bibtex
+                        authors {
+                            name
+                            link
+                            highlight
+                        }
+                        image {
+                            alt
+                            linkTo
+                            objectFit
+                            src {
+                                childImageSharp {
+                                    gatsbyImageData(width: 800, placeholder: BLURRED)
+                                }
+                            }
+                        }
+                        links {
+                            label
+                            url
+                        }
+                    }
                 }
             }
         }
