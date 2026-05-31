@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunkmyfirstpage=self.webpackChunkmyfirstpage||[]).push([[672],{206:function(e,n,t){t.r(n),t.d(n,{default:function(){return u}});t(7294),t(6438);function u(){}}}]);
+//# sourceMappingURL=component---src-pages-test-js-6ab33bc7020a9ee28e15.js.map
