@@ -103,10 +103,9 @@ function getExampleFiles(directory) {
             destination: path.join(directory['teachingSection'], 'teaching.json'),
             example: path.join(exampleDirectory['teachingSection'], 'teaching.example.json'),
         },
-        researchSection: {
-            destination: path.join(directory['researchSection'], 'research.md'),
-            example: path.join(exampleDirectory['researchSection'], 'research.example.md'),
-        },
+        // researchSection intentionally omitted: this site drives the Research
+        // section from research.json, so we don't want the theme re-scaffolding a
+        // stale research.md placeholder on every build.
         legalSection: {
             destination: path.join(directory['legalSection'], 'imprint.md'),
             example: path.join(exampleDirectory['legalSection'], 'imprint.example.md'),
