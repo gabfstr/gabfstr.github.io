@@ -2,7 +2,7 @@
   "projects": [
     {
       "visible": true,
-      "title": "CaptionFormer: Learning to Jointly Segment and Caption Object Trajectories in Videos",
+      "title": "CaptionFormer: Unified Segmentation, Tracking, and Captioning for Spatio-Temporal Objects",
       "authors": [
         { "name": "Gabriel Fiastre", "link": "https://www.gabriel.fiastre.fr", "highlight": true },
         { "name": "Antoine Yang", "link": "https://antoyang.github.io/" },
@@ -21,7 +21,7 @@
         { "label": "Project Page", "url": "/captionformer/" },
         { "label": "Code", "url": "https://github.com/gabfstr/CaptionFormer" }
       ],
-      "bibtex": "@inproceedings{fiastre2026captionformer,\n  title     = {CaptionFormer: Learning to Jointly Segment and Caption Object Trajectories in Videos},\n  author    = {Gabriel Fiastre and Antoine Yang and Cordelia Schmid},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year      = {2026}\n}"
+      "bibtex": "@inproceedings{fiastre2026captionformer,\n  title     = {CaptionFormer: Unified Segmentation, Tracking, and Captioning for Spatio-Temporal Objects},\n  author    = {Gabriel Fiastre and Antoine Yang and Cordelia Schmid},\n  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year      = {2026}\n}"
     }
   ]
 }
