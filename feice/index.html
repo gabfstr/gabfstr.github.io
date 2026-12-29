@@ -20,7 +20,7 @@
 <script>/* theme before first paint: saved choice, else light (no dark flash while loading) */
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('feice-theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <script>window.FEICE_FINAL = true;</script>
-<script src="assets/page.js?v=68"></script>
+<script src="assets/page.js?v=74"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/teaser.css?v=19">
@@ -170,8 +170,8 @@ h1 .t-stacked{display:none} h1 .t-inline{display:none}
 .t-stacked .big{display:block; font-size:calc(62px * var(--fs, 1)); line-height:1.05}
 .t-stacked .sub{display:block; font-size:30px; line-height:1.3; font-weight:400; margin-top:calc(var(--tgap, 14) * 1px)}
 :root[data-tfont="sans"] .t-stacked .sub{font-weight:600; letter-spacing:-.02em; font-size:26px}
-.t-inline{font-size:42px; line-height:1.2; max-width:860px; margin:0 auto}
-:root[data-tfont="sans"] .t-inline{font-size:40px}
+.t-inline{font-size:calc(42px * var(--isz, 1)); line-height:1.2; max-width:860px; margin:0 auto}
+:root[data-tfont="sans"] .t-inline{font-size:calc(40px * var(--isz, 1))}
 h1 .ini{transition:color .25s}
 :root:is([data-initials="on"],[data-initials="linked"]) h1 .ini{color:var(--purple); font-weight:700}
 .t-stacked{position:relative}
@@ -193,8 +193,21 @@ h1 .ini{transition:color .25s}
 :root:not([data-initials="linked"])[data-tsep="rule"] .t-stacked .big::after{width:44px; height:3px; border-radius:2px; background:color-mix(in srgb, var(--purple) 55%, transparent)}
 :root:not([data-initials="linked"])[data-tsep="dots"] .t-stacked .big::after{width:30px; height:5px; background:radial-gradient(circle, color-mix(in srgb, var(--purple) 60%, transparent) 2.2px, transparent 2.6px) 0 0 / 10px 5px repeat-x}
 /* inline title: FEICE size and the space after the colon */
-.t-inline .feice{font-size:calc(1em * var(--fsi, 1))}
+.t-inline .feice{font-size:calc(1em * var(--fsi, 1) / var(--isz, 1))}   /* FEICE keeps its own size when the title text is resized */
 .t-inline .icolon{margin-right:calc(var(--igap, 0) * 1px)}
+/* in-title layout: where the title breaks (ibr). Default: after "for", two balanced lines; never a lone last word */
+.t-inline{text-wrap:balance}
+.t-inline .ibr{display:none}
+:root:not([data-ibr="balance"]) .t-inline{max-width:none}
+:root:not([data-ibr="balance"]) .t-inline .ibr{display:inline}
+@media (max-width:760px){ :root .t-inline .ibr{display:none} :root .t-inline{max-width:860px} }
+/* in-title layout: weight of the title text (FEICE keeps the heading weight) */
+:root[data-iwt="semi"] .t-inline{font-weight:600}
+:root[data-iwt="regular"] .t-inline{font-weight:400}
+:root[data-iwt="semi"][data-tfont="sans"] .t-inline{letter-spacing:-.02em}
+:root:is([data-iwt="semi"],[data-iwt="regular"]) .t-inline .feice{font-weight:800}
+:root:is([data-iwt="semi"],[data-iwt="regular"])[data-tfont="serif"] .t-inline .feice{font-weight:700}
+:root:is([data-iwt="semi"],[data-iwt="regular"]) .t-inline .ini{font-weight:inherit}
 /* Peter's second affiliation (pmpi) and the Encoder button (encbtn), from the picker */
 .mpi-a, .mpi-b{display:none}
 :root[data-pmpi="last"] .mpi-a, :root[data-pmpi="after"] .mpi-b{display:inline}
@@ -448,11 +461,15 @@ main section#bibtex > .eyebrow{display:block}
 :root[data-rcue="label"] #results [data-feice-results]:not(.rt-clicked) .g9-tpills button[aria-selected="false"]::after{content:"switch"; position:absolute; top:50%; right:14px; transform:translateY(-50%); font:600 10.5px var(--sans); letter-spacing:.06em; text-transform:uppercase; color:var(--purple); padding:3px 8px; border-radius:999px; background:var(--lav-soft); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--purple) 30%, transparent)}
 @media (max-width:760px){ :root[data-rcue="label"] #results [data-feice-results] .g9-tpills button::after{display:none} }
 /* the three parts change together on a switch */
-:root[data-rswap="fade"] #results [data-feice-results] .rt-swap :is(.g8-side, .g8-foot, .g9-close){animation:rtFade .45s ease}
-@keyframes rtFade{from{opacity:.15}}
-:root[data-rswap="slide"] #results [data-feice-results] .rt-swap :is(.g8-side, .g8-foot, .g9-close){animation:rtSlide .45s cubic-bezier(.2,.7,.3,1)}
+:root{--rsw:600ms; --rsw-ease:cubic-bezier(.45,0,.25,1)}   /* switch duration (picker rswapms) and a soft ease-in-out, shared with the card height */
+:root[data-rswap="fade"] #results [data-feice-results] .rt-swap :is(.g8-side, .g8-foot, .g9-close){animation:rtFade var(--rsw) var(--rsw-ease)}
+@keyframes rtFade{from{opacity:0}}
+:root[data-rswap="slide"] #results [data-feice-results] .rt-swap :is(.g8-side, .g8-foot, .g9-close){animation:rtSlide var(--rsw) cubic-bezier(.25,.6,.3,1)}   /* moves at once, settles softly; no blank frame */
 :root[data-rswap="slide"] #results [data-feice-results] .rt-swap.rt-back :is(.g8-side, .g8-foot, .g9-close){animation-name:rtSlideB}
-@keyframes rtSlide{from{opacity:.12; transform:translateX(16px)}} @keyframes rtSlideB{from{opacity:.12; transform:translateX(-16px)}}
+@keyframes rtSlide{from{opacity:.5; transform:translateX(14px)}} @keyframes rtSlideB{from{opacity:.5; transform:translateX(-14px)}}
+/* soft: the old content fades out first, then the new one fades in, while the card height glides */
+:root[data-rswap="soft"] #results [data-feice-results] .rt-swap :is(.g8-side, .g8-foot, .g9-close){animation:rtSoft var(--rsw) var(--rsw-ease)}
+@keyframes rtSoft{0%{opacity:0} 25%{opacity:0} 100%{opacity:1}}
 :root[data-rswap="flash"] #results [data-feice-results] .rt-swap{animation:rtFlash .7s ease}
 @keyframes rtFlash{30%{box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--purple) 40%, transparent)}}
 /* baselines in their family colours */
@@ -614,7 +631,8 @@ main section#method{position:relative; z-index:3}   /* the bubble hangs below th
 .pk-range{display:flex; align-items:center; gap:8px} .pk-range input{flex:1; accent-color:var(--purple)} .pk-range output{font:12px var(--mono); color:var(--muted); width:38px}
 
 @media (max-width:760px){
-  .t-stacked .big{font-size:calc(46px * var(--fs, 1))} .t-stacked .sub{font-size:22px} .t-inline{font-size:30px} :root:not([data-initials="linked"]) .t-stacked .big{font-size:calc(46px * var(--fs2, 1))}
+  .t-stacked .big{font-size:calc(46px * var(--fs, 1))} .t-stacked .sub{font-size:22px} :root .t-inline, :root[data-tfont] .t-inline{font-size:calc(25px * max(var(--isz, 1), .9)); line-height:1.25}
+  :root .t-inline .feice{font-size:calc(1em * var(--fsi, 1) / var(--isz, 1))}   /* phones: title text never below 22.5px, FEICE keeps its ratio to it */ :root:not([data-initials="linked"]) .t-stacked .big{font-size:calc(46px * var(--fs2, 1))}
   .summary{font-size:17px}
   nav.top .items{display:none} nav.top .wrap{justify-content:space-between}
   .demo{padding:18px 14px}
@@ -645,7 +663,7 @@ main section#method{position:relative; z-index:3}   /* the bubble hangs below th
 <header class="wrap" id="top">
   <h1>
     <span class="t-stacked"><span class="big feice"><span class="lt">F</span><span class="lt">E</span><span class="lt">I</span><span class="lt">C</span><span class="lt">E</span></span><span class="sub">Learning <span class="ini">F</span>actual <span class="ini">E</span>quivalence for<br class="sub-br"> <span class="ini">I</span>nterpretable <span class="ini">C</span>aptioning <span class="ini">E</span>valuation</span></span>
-    <span class="t-inline"><span class="feice">FEICE</span><span class="icolon">:</span> Learning <span class="ini">F</span>actual <span class="ini">E</span>quivalence for <span class="ini">I</span>nterpretable <span class="ini">C</span>aptioning <span class="ini">E</span>valuation</span>
+    <span class="t-inline"><span class="feice">FEICE</span><span class="icolon">:</span> Learning <span class="ini">F</span>actual <span class="ini">E</span>quivalence for<br class="ibr"> <span class="ini">I</span>nterpretable <span class="ini">C</span>aptioning <span class="ini">E</span>valuation</span>
   </h1>
   <div class="authors">
     <a href="https://www.gabriel.fiastre.fr">Gabriel Fiastre</a><sup>1</sup>&ensp;
@@ -925,14 +943,15 @@ document.querySelectorAll('.vec[data-v]').forEach(function (v) {
     pend = null; host.classList.add('rt-clicked');
     var card = host.querySelector('.g8-1');
     if (card) { card.classList.remove('rt-swap', 'rt-back'); void card.offsetWidth; card.classList.add('rt-swap'); if (P.back) card.classList.add('rt-back');
-      setTimeout(function () { card.classList.remove('rt-swap', 'rt-back'); }, 800); }
+      setTimeout(function () { card.classList.remove('rt-swap', 'rt-back'); }, (parseFloat(getComputedStyle(root).getPropertyValue('--rsw')) || 600) + 200); }
     var box = P.box; box.style.height = 'auto'; var h1 = box.getBoundingClientRect().height;
     box.style.height = P.h0 + 'px'; void box.offsetHeight;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce || Math.abs(h1 - P.h0) < 2) { box.style.height = ''; box.style.overflow = ''; return; }
-    box.style.transition = 'height .4s cubic-bezier(.2,.7,.3,1)'; box.style.height = h1 + 'px';
+    var dur = parseFloat(getComputedStyle(root).getPropertyValue('--rsw')) || 600;
+    var mode = root.getAttribute('data-rswap'); box.style.transition = 'height ' + dur + 'ms ' + (mode === 'slide' || mode === 'none' ? 'cubic-bezier(.25,.6,.3,1)' : 'cubic-bezier(.45,0,.25,1)'); box.style.height = h1 + 'px';
     var end = function () { box.style.transition = ''; box.style.height = ''; box.style.overflow = ''; box.removeEventListener('transitionend', end); };
-    box.addEventListener('transitionend', end); setTimeout(end, 600);
+    box.addEventListener('transitionend', end); setTimeout(end, dur + 200);
   }
   apply();
 })();

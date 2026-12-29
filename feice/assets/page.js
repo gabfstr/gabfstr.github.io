@@ -48,7 +48,7 @@
     fs2:      { label: 'FEICE size', range: [0.6, 1.8, 0.05], fmt: function (v) { return (+v).toFixed(2) + '×'; } },
     tgap2:    { label: 'Gap FEICE ↔ subtitle', range: [-10, 60, 1], fmt: function (v) { return v + 'px'; } },
     tsep:     { label: 'Between FEICE and subtitle', vals: [['none', 'nothing'], ['rule', 'short line'], ['dots', 'three dots']] },
-    fsi:      { label: 'FEICE size', range: [0.8, 2, 0.05], fmt: function (v) { return (+v).toFixed(2) + '×'; } },
+    fsi:      { label: 'FEICE size', range: [0.5, 2, 0.05], fmt: function (v) { var t = +(document.documentElement.getAttribute('data-isz') || 1); return (+v).toFixed(2) + '× · ' + Math.round(40 * v) + ' px (title text ' + Math.round(40 * t) + ' px)'; } },
     sumal:    { label: 'Summary alignment', vals: [['center', 'centred'], ['justify', 'justified (last line centred)'], ['justifyl', 'justified (last line left)'], ['left', 'left']] },
     ttrans:   { label: 'Light ↔ dark switch', vals: [['instant', 'all at once (recommended)'], ['fade', 'whole page cross-fades'], ['asis', 'as before (parts lag)']] },
     pmpi:     { label: 'Peter: Max Planck Institute for Intelligent Systems', vals: [['off', 'no'], ['last', 'yes, as ⁴ (last)'], ['after', 'yes, as ³ (after Stanford)']] },
@@ -57,7 +57,8 @@
     rlay:     { label: 'Layout', vals: [['card', 'one card (tabs on top)'], ['open', 'pill switch + separate boxes'], ['openleft', 'switch on the left + boxes'], ['openbar', 'full-width switch with a pointer + boxes'], ['openhead', 'big headings as switch + boxes'], ['openrail', 'switch + boxes joined by a purple rail']] },
     rtnum:    { label: '1 / 2 in the tabs', vals: [['off', 'no'], ['on', 'yes']] },
     rcue:     { label: 'Invite to the other tab (until first click)', vals: [['pulse', 'ring pulse ×2 (current)'], ['breathe', 'breathes lavender'], ['shimmer', 'light sweep ×2'], ['arrow', 'nudging arrow →'], ['dot', 'pulsing dot'], ['peek', 'lifts ×2'], ['label', '“switch” chip'], ['none', 'none']] },
-    rswap:    { label: 'On switch, the parts below', vals: [['none', 'just change'], ['fade', 'fade in'], ['slide', 'slide in from the tab side'], ['flash', 'card outline flashes']] },
+    rswap:    { label: 'On switch, the parts below', vals: [['none', 'just change'], ['soft', 'soft: pause, then fade in'], ['fade', 'fade in'], ['slide', 'slide in from the tab side (gentle)'], ['flash', 'card outline flashes']] },
+    rswapms:  { label: 'Switch speed', range: [300, 1000, 50], fmt: function (v) { return v + ' ms'; } },
     rcap:     { label: 'CapArena description', vals: [['mine', 'yours (battles + annotators)'], ['paper', 'short'], ['who', 'what annotators do'], ['how', 'how we evaluate'], ['oos', 'out-of-setting test'], ['both', 'annotators + out-of-setting']] },
     rbcol:    { label: 'Baselines in the text', vals: [['off', 'plain'], ['dot', 'colour square'], ['under', 'coloured underline'], ['tint', 'soft tint'], ['text', 'coloured text']] },
     rbhov:    { label: 'Baselines: on hover', vals: [['none', 'nothing'], ['hl', 'full highlight, sweeps in'], ['hlfade', 'full highlight, as before (fades in)'], ['marker', 'marker, shifted (sweeps in)'], ['markerlow', 'marker, low band (sweeps in)'], ['text', 'text takes the colour']] },
@@ -65,11 +66,14 @@
     rconc:    { label: 'Conclusion: “fact-level decomposition”', vals: [['none', 'plain'], ['ul', 'thin underline'], ['ulbold', 'thick underline'], ['dotted', 'dotted underline'], ['marker', 'marker, shifted'], ['markerlow', 'marker, low band'], ['hl', 'full highlight'], ['color', 'coloured text']] },
     rconcx:   { label: 'Conclusion: how much', vals: [['full', '“an explicit … of the score”'], ['part', 'only “fact-level decomposition”']] },
     rconcc:   { label: 'Conclusion: colour', vals: [['purple', 'purple'], ['gray', 'grey']] },
+    isz:      { label: 'Title text size', range: [0.6, 1.3, 0.05], fmt: function (v) { return (+v).toFixed(2) + '× · ' + Math.round(40 * v) + ' px'; } },
+    iwt:      { label: 'Title text weight', vals: [['bold', 'extra bold (as now)'], ['semi', 'semi-bold, like the stacked subtitle'], ['regular', 'regular']] },
+    ibr:      { label: 'Title line break', vals: [['for', 'after “for” (two lines)'], ['balance', 'automatic, balanced']] },
     igap:     { label: 'Space after “FEICE:”', range: [0, 40, 1], fmt: function (v) { return v + 'px'; } }
   };
-  var DEF = { title: 'stacked', initials: 'linked', tfont: 'sans', nav: 'rail', progress: 'equal', base: 'paper', scene: 'learn', mcolor: 'green', contrast: 'data', layers: 'glow', motion: 'on', fs: '0.75', tgap: '-10', fs2: '0.7', tgap2: '6', tsep: 'none', fsi: '1.15', igap: '6', ctstyle: 'radial', ctease: 'spring', lroute: 'final', sublines: 'two', bstart: 'sidehigh', secgap: 'tight', sechead: 'inline', twidth: 'column', shc: 'violet', shl: '30', sht: '24', shi: '0', simtext: 'full', datahalo: 'soft', datasteps: 'cumul', tnext: 'pill1breathe', ticonr: 'A', ticons: '1', tsnap: 'glide', tsnapat: '25', tglide: '1200', mfig: 'off', mscroll: 'on', mglide: '900', mhint: 'bubblepulse', sumal: 'center', ttrans: 'instant', pmpi: 'after', encbtn: 'on', rtabs: 'folder', rlay: 'card', rtnum: 'on', rcue: 'pulse', rswap: 'slide', rcap: 'mine', rbcol: 'under', rbhov: 'hl', rbtone: 'hlup', rconc: 'hl', rconcx: 'full', rconcc: 'purple' };
+  var DEF = { title: 'inline', initials: 'on', tfont: 'sans', nav: 'rail', progress: 'equal', base: 'paper', scene: 'learn', mcolor: 'green', contrast: 'data', layers: 'glow', motion: 'on', fs: '0.75', tgap: '-10', fs2: '0.7', tgap2: '6', tsep: 'none', fsi: '0.65', isz: '0.65', iwt: 'semi', ibr: 'for', igap: '0', ctstyle: 'radial', ctease: 'spring', lroute: 'final', sublines: 'two', bstart: 'sidehigh', secgap: 'tight', sechead: 'inline', twidth: 'column', shc: 'violet', shl: '30', sht: '24', shi: '0', simtext: 'full', datahalo: 'soft', datasteps: 'cumul', tnext: 'pill1breathe', ticonr: 'A', ticons: '1', tsnap: 'glide', tsnapat: '25', tglide: '1200', mfig: 'off', mscroll: 'on', mglide: '900', mhint: 'bubblepulse', sumal: 'center', ttrans: 'instant', pmpi: 'after', encbtn: 'on', rtabs: 'folder', rlay: 'card', rtnum: 'on', rcue: 'pulse', rswap: 'slide', rswapms: '600', rcap: 'mine', rbcol: 'under', rbhov: 'hl', rbtone: 'hlup', rconc: 'hl', rconcx: 'full', rconcc: 'purple' };
   var KEY = 'feice-design-v3';
-  function applyFs() { root.style.setProperty('--fs', state.fs); root.style.setProperty('--tgap', state.tgap); ['fs2', 'tgap2', 'fsi', 'igap'].forEach(function (k) { root.style.setProperty('--' + k, state[k]); });
+  function applyFs() { root.style.setProperty('--fs', state.fs); root.style.setProperty('--tgap', state.tgap); ['fs2', 'tgap2', 'fsi', 'isz', 'igap'].forEach(function (k) { root.style.setProperty('--' + k, state[k]); }); root.style.setProperty('--rsw', state.rswapms + 'ms');
     [['shl', '--shl'], ['sht', '--sht'], ['shi', '--shi']].forEach(function (x) { if (+state[x[0]]) root.style.setProperty(x[1], state[x[0]] + 'px'); else root.style.removeProperty(x[1]); });   // heading sizes: 0 = the design's own
   }
   var state = {};
@@ -87,14 +91,14 @@
     ['Authors & links', ['sumal', 'pmpi', 'encbtn']],
     ['Title · FEICE above, initials linked', ['fs', 'tgap']],
     ['Title · FEICE above, no links', ['fs2', 'tgap2', 'tsep']],
-    ['Title · FEICE: in title', ['fsi', 'igap']],
+    ['Title · FEICE: in title', ['fsi', 'isz', 'iwt', 'ibr', 'igap']],
     ['Scene in the margins', ['scene', 'bstart', 'mcolor']],
     ['Navigation', ['nav', 'progress']],
     ['Sections', ['secgap', 'sechead', 'shc', 'shl', 'sht', 'shi']],
     ['Overview · teaser', ['twidth', 'simtext', 'tnext', 'ticonr', 'ticons', 'tsnap', 'tsnapat', 'tglide']],
     ['Method', ['mhint', 'mfig', 'mscroll', 'mglide']],
     ['Training data', ['datasteps', 'datahalo']],
-    ['Results', ['rlay', 'rtabs', 'rtnum', 'rcue', 'rswap', 'rcap', 'rbcol', 'rbhov', 'rbtone', 'rconc', 'rconcx', 'rconcc']],
+    ['Results', ['rlay', 'rtabs', 'rtnum', 'rcue', 'rswap', 'rswapms', 'rcap', 'rbcol', 'rbhov', 'rbtone', 'rconc', 'rconcx', 'rconcc']],
     ['Contrastive block', ['contrast', 'ctstyle', 'ctease']]];
   function buildPicker() {
     var p = document.createElement('div'); p.className = 'picker';
