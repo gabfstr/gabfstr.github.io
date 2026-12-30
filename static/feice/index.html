@@ -20,9 +20,9 @@
 <script>/* theme before first paint: saved choice, else light (no dark flash while loading) */
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('feice-theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <script>window.FEICE_FINAL = true;</script>
-<script src="assets/page.js?v=74"></script>
+<script src="assets/page.js?v=81"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/teaser.css?v=19">
 <link rel="stylesheet" href="assets/method.css?v=15">
 <link rel="stylesheet" href="assets/data.css?v=2">
@@ -154,6 +154,7 @@ nav.top .items a.on{color:var(--ink)}
 
 /* ---- header ---- */
 header#top{text-align:center; padding-top:150px}
+@media (min-width:761px){ :root:not([data-scene="none"]):not([data-nav="top"]):not([data-nav="both"]) header#top{padding-top:calc(150px + var(--ttop, 0px))} }   /* extra room under the margin scene (picker: ttop) */
 :root:is([data-nav="top"],[data-nav="both"]) header#top{padding-top:88px}
 @media (max-width:760px){ header#top{padding-top:96px} :root:is([data-nav="top"],[data-nav="both"]) header#top{padding-top:56px} }
 h1{color:var(--ink); margin:0; font-weight:700; letter-spacing:-.01em}
@@ -208,6 +209,10 @@ h1 .ini{transition:color .25s}
 :root:is([data-iwt="semi"],[data-iwt="regular"]) .t-inline .feice{font-weight:800}
 :root:is([data-iwt="semi"],[data-iwt="regular"])[data-tfont="serif"] .t-inline .feice{font-weight:700}
 :root:is([data-iwt="semi"],[data-iwt="regular"]) .t-inline .ini{font-weight:inherit}
+/* initials a touch bolder than the title text (picker: inib, +0 to +200 on the weight) */
+:root[data-iwt="semi"] .t-inline .ini{font-weight:calc(600 + var(--inib, 0))}
+:root[data-iwt="regular"] .t-inline .ini{font-weight:calc(400 + var(--inib, 0))}
+:root[data-iwt="bold"] .t-inline .ini{font-weight:calc(700 + var(--inib, 0))}
 /* Peter's second affiliation (pmpi) and the Encoder button (encbtn), from the picker */
 .mpi-a, .mpi-b{display:none}
 :root[data-pmpi="last"] .mpi-a, :root[data-pmpi="after"] .mpi-b{display:inline}
@@ -215,6 +220,23 @@ h1 .ini{transition:color .25s}
 .affil .af{white-space:nowrap}
 .authors a{white-space:nowrap}
 :root:not([data-encbtn="on"]) .enc-btn{display:none}
+:root[data-paperbtn="off"] .paper-btn{display:none}
+:root[data-soon="off"] .btn.soon::after{display:none}   /* "soon" badges on the link buttons (picker: soon) */
+.ax-btn .ax-logo{display:none; width:14px; height:16px}   /* arXiv icon (picker: axlogo); glyph from Academicons, SIL OFL 1.1 */
+:root:is([data-axlogo="logo"],[data-axlogo="red"],[data-axlogo="purple"],[data-axlogo="flat"],[data-axlogo="tonal"],[data-axlogo="word"]) .ax-btn .ax-gen{display:none}
+:root:is([data-axlogo="logo"],[data-axlogo="red"],[data-axlogo="purple"],[data-axlogo="flat"],[data-axlogo="tonal"]) .ax-btn .ax-logo{display:block}
+.ax-logo .ax-two, :root:is([data-axlogo="red"],[data-axlogo="purple"],[data-axlogo="flat"],[data-axlogo="tonal"]) .ax-logo .ax-mono{display:none}
+:root:is([data-axlogo="red"],[data-axlogo="purple"],[data-axlogo="flat"],[data-axlogo="tonal"]) .ax-logo .ax-two{display:inline}
+.ax-logo .ax-r{fill:#b31b1b} .ax-logo .ax-g{fill:#9a9a9a} .ax-logo .ax-rim{stroke:#b31b1b}   /* arXiv's red and gray; both right legs gray with a red rim */
+:root[data-theme="dark"] .ax-logo .ax-r{fill:#e0504f} :root[data-theme="dark"] .ax-logo .ax-rim{stroke:#e0504f} :root[data-theme="dark"] .ax-logo .ax-g{fill:#a3a3a3}
+/* variants: purple = FEICE purple for the red; flat = gray legs without the red rim; tonal = in the button's ink; word = no icon, red X in the label */
+:root[data-axlogo="purple"] .ax-logo .ax-r{fill:var(--purple)} :root[data-axlogo="purple"] .ax-logo .ax-rim{stroke:var(--purple)}
+:root[data-axlogo="flat"] .ax-logo .ax-shg{clip-path:none} :root[data-axlogo="flat"] .ax-logo .ax-rim{stroke:#9a9a9a; stroke-width:1.2} :root[data-axlogo="flat"] .ax-logo .ax-g.ax-in{stroke:#9a9a9a; stroke-width:10}
+:root[data-axlogo="flat"][data-theme="dark"] .ax-logo .ax-rim{stroke:#a3a3a3}
+:root[data-axlogo="flat"][data-theme="dark"] .ax-logo .ax-g.ax-in{stroke:#a3a3a3}
+:root[data-axlogo="tonal"] .ax-logo .ax-r{fill:currentColor} :root[data-axlogo="tonal"] .ax-logo .ax-rim{stroke:currentColor}
+:root[data-axlogo="tonal"] .ax-logo .ax-g{fill:color-mix(in srgb, currentColor 38%, transparent)}
+:root[data-axlogo="word"] .ax-x{color:#b31b1b; font-weight:600} :root[data-axlogo="word"][data-theme="dark"] .ax-x{color:#e0504f}
 .authors{font:500 17.5px/1.6 var(--sans); color:var(--ink); margin-top:34px}
 .authors a{color:var(--ink); border-bottom:1px solid var(--rule)} .authors a:hover{text-decoration:none; border-color:var(--purple)}
 .authors sup{color:var(--muted); font-weight:400}
@@ -667,14 +689,14 @@ main section#method{position:relative; z-index:3}   /* the bubble hangs below th
   </h1>
   <div class="authors">
     <a href="https://www.gabriel.fiastre.fr">Gabriel Fiastre</a><sup>1</sup>&ensp;
-    <a href="https://kulits.github.io">Peter Kulits</a><sup>2<span class="mpi-b">,3</span><span class="mpi-a">,4</span></sup>&ensp;
-    <a href="https://antoyang.github.io">Antoine Yang</a><sup><span class="mpi-nb">3</span><span class="mpi-b">4</span></sup>&ensp;
+    <a href="https://kulits.github.io">Peter Kulits</a><sup>1,2</sup>&ensp;
+    <a href="https://antoyang.github.io">Antoine Yang</a><sup>3</sup>&ensp;
     <a href="https://cordeliaschmid.github.io/">Cordelia Schmid</a><sup>1</sup>
   </div>
-  <div class="affil"><sup>1</sup>Inria, École Normale Supérieure, CNRS, PSL&emsp;<span class="af"><sup>2</sup>Stanford University</span>&emsp;<span class="mpi-b af"><sup>3</sup>Max Planck Institute for Intelligent Systems&emsp;</span><span class="af"><sup><span class="mpi-nb">3</span><span class="mpi-b">4</span></sup>Google DeepMind</span><span class="mpi-a">&emsp;<span class="af"><sup>4</sup>Max Planck Institute for Intelligent Systems</span></span></div>
+  <div class="affil"><sup>1</sup>Inria, École Normale Supérieure, CNRS, PSL&emsp;<span class="af"><sup>2</sup>Max Planck Institute for Intelligent Systems</span>&emsp;<span class="af"><sup>3</sup>Google DeepMind</span></div>
   <div class="links">
-    <span class="btn soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Paper</span>
-    <span class="btn soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9l4 6 4-6"/></svg>arXiv</span>
+    <span class="btn soon paper-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Paper</span>
+    <span class="btn soon ax-btn"><svg class="ax-gen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M8 9l4 6 4-6"/></svg><svg class="ax-logo" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><defs><clipPath id="ax-tr"><polygon points="160,94 160,0 448,0 448,190 282,212"/></clipPath><clipPath id="ax-sh"><path transform="matrix(1.55,0,0,-1.55,-123.2,553.6)" d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z"/></clipPath></defs><path class="ax-mono" transform="matrix(1.55,0,0,-1.55,-123.2,553.6)" d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/><g class="ax-two"><path class="ax-r" transform="matrix(1.55,0,0,-1.55,-123.2,553.6)" d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z"/><g clip-path="url(#ax-tr)"><g class="ax-shg" clip-path="url(#ax-sh)"><path class="ax-g ax-rim" transform="matrix(1.55,0,0,-1.55,-123.2,553.6)" stroke-width="9" d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z"/></g></g><path class="ax-g ax-in" transform="matrix(1.55,0,0,-1.55,-123.2,553.6)" d="m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></g></svg><span>ar<span class="ax-x">X</span>iv</span></span>
     <a class="btn" href="https://github.com/gabfstr/FEICE"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
     <span class="btn soon enc-btn">🤗 Encoder</span>
     <span class="btn soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>DCI-Ratings</span>
@@ -869,7 +891,7 @@ document.querySelectorAll('.vec[data-v]').forEach(function (v) {
     who:  '<b>CapArena</b>, a benchmark of <b>holistic pairwise preferences</b> between detailed captions: in 5,599 battles, annotators pick the better of two model captions of a DOCCI image, which also comes with a human-written reference.',
     how:  '<b>CapArena</b>, a benchmark of <b>holistic pairwise preferences</b> between detailed captions, with 5,599 battles between two model captions. FEICE scores both captions against the reference; we measure how often its pick agrees with the human one, and how well it recovers the human ranking of captioning models.',
     oos:  '<b>CapArena</b>, a benchmark of <b>holistic pairwise preferences</b> between detailed captions (5,599 battles between two model captions), judged without a reference: an out-of-setting test for a reference-based metric like FEICE.',
-    both: '<b>CapArena</b>, a benchmark of <b>holistic pairwise preferences</b> between two model captions of the same DOCCI image, over 5,599 battles. Humans judge them without a reference, so it is an out-of-setting test: FEICE scores both against the reference caption and picks the higher one.'
+    both: '<b>CapArena</b>, a benchmark of <b>holistic pairwise preferences</b> with 5,599 battles between two model captions of the same image, where annotators select the better caption (or a tie).'
   };
   // the user's text for the baselines paragraph (replaces the one results.js renders)
   var BASE = 'We compare against classical reference-based metrics (BLEU, METEOR, CIDEr, SPICE), recent SPICE extensions (BSSPICE, CAPTURE, and SPICE with the same parser as FEICE), and an LLM-based matcher, in which GPT-6-Luna outputs the tuple correspondences directly and our scoring is applied. We also compare against VLM-as-a-judge approaches, open and closed, built for direct holistic judgment. They reach high human agreement but typically return an opaque score, or explanations that are not causally faithful, where FEICE outputs an explicit decomposition of the score into matched, missing or unsupported facts.';
@@ -991,7 +1013,24 @@ document.querySelectorAll('[data-feice-method] .pcards').forEach(function (c) {
   c.addEventListener('click', function (e) { var s = window.getSelection(); if (s && !s.isCollapsed && c.contains(s.anchorNode)) e.stopPropagation(); }, true);
 });
 </script>
-<script src="assets/bg.js?v=32"></script>
+<script src="assets/bg.js?v=33"></script>
 <script src="assets/contrast.js?v=32"></script>
+<!-- Default Statcounter code for feice
+https://www.gabriel.fiastre.fr/feice/ -->
+<script type="text/javascript">
+var sc_project=13384370;
+var sc_invisible=1;
+var sc_security="4eefdeb2";
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="free hit
+counter" href="https://statcounter.com/"
+target="_blank"><img class="statcounter"
+src="https://c.statcounter.com/13384370/0/4eefdeb2/1/"
+alt="free hit counter"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
 </body>
 </html>
