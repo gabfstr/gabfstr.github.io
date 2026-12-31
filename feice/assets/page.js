@@ -22,7 +22,11 @@
     ctease:   { label: 'Contrastive motion', vals: [['smooth', 'smooth'], ['spring', 'spring (pull / push)']] },
     layers:   { label: 'Texture layers (combine freely)', multi: true, vals: [
                 ['glow', 'glow'], ['aurora', 'aurora'], ['grain', 'grain'], ['dots', 'dots'], ['grid', 'grid'], ['rules', 'ruled']] },
+    ttop:     { label: 'Extra space above the title (with a scene)', range: [0, 120, 5], fmt: function (v) { return '+' + v + 'px'; } },
     motion:   { label: 'Motion', vals: [['off', 'still'], ['on', 'animated']] },
+    panim:    { label: 'Parsing detail: automatic animation', vals: [['on', 'on (with replay)'], ['off', 'off (shown at once)']] },
+    manim:    { label: 'Matching detail: automatic animation', vals: [['on', 'on (with replay)'], ['off', 'off (shown at once)']] },
+    shsep:    { label: 'Separator after the section label (inline headings)', vals: [['dot', 'Method · title'], ['period', 'Method. title'], ['colon', 'Method: title'], ['dash', 'Method – title'], ['emdash', 'Method — title'], ['slash', 'Method / title'], ['bullet', 'Method • title (purple)'], ['pipe', 'Method | title (bar)'], ['space', 'Method  title (space only)']] },
     secgap:   { label: 'Space between sections', vals: [['tight', 'tight (56px)'], ['medium', 'medium (80px)'], ['roomy', 'roomy (104px)']] },
     simtext:  { label: 'Similarity example: intro sentence', vals: [['full', '1 · current (δ = 0.5)'], ['nod', '2 · yours (δ, no value)'], ['colon', '3 · colon, “they are linked”'], ['above', '4 · “Pairs above δ = 0.5 are linked.”'], ['scored', '5 · “scored by each matcher”'], ['short', '6 · one line']] },
     tnext:    { label: 'Next button, when a step has finished', vals: [['pillstep', 'ring ×2 on step 1, ×1 after, then breathes'], ['pillbreathe', 'grows with a ring (×2), then breathes'], ['pill1breathe', 'grows with a ring (×1), then breathes'], ['goal', 'ring + glow, like “Our goal…” (×2)'], ['pill', 'grows with a ring (×2)'], ['halo', 'lavender halo that stays'], ['breathe', 'halo that breathes'], ['pulse', 'faint pulse (before)'], ['none', 'nothing']] },
@@ -52,6 +56,10 @@
     sumal:    { label: 'Summary alignment', vals: [['center', 'centred'], ['justify', 'justified (last line centred)'], ['justifyl', 'justified (last line left)'], ['left', 'left']] },
     ttrans:   { label: 'Light ↔ dark switch', vals: [['instant', 'all at once (recommended)'], ['fade', 'whole page cross-fades'], ['asis', 'as before (parts lag)']] },
     pmpi:     { label: 'Peter: Max Planck Institute for Intelligent Systems', vals: [['off', 'no'], ['last', 'yes, as ⁴ (last)'], ['after', 'yes, as ³ (after Stanford)']] },
+    soon:     { label: '"soon" badges on buttons', vals: [['off', 'hidden'], ['on', 'shown']] },
+    axlogo:   { label: 'arXiv button icon', vals: [['generic', 'generic'], ['logo', 'arXiv logo'], ['red', 'arXiv logo, red + gray'], ['flat', 'red + gray, no rim'], ['purple', 'purple + gray'], ['tonal', 'ink, two tones'], ['word', 'no icon, red X in the name']] },
+    homebtn:  { label: 'Home button (top left, to gabriel.fiastre.fr)', vals: [['off', 'none'], ['eye', 'eye, round button'], ['eyeo', 'eye with its outline, round button'], ['bare', 'eye, no button'], ['house', 'house icon']] },
+    paperbtn: { label: 'Paper button', vals: [['off', 'hidden'], ['on', 'shown (soon)']] },
     encbtn:   { label: 'Encoder button', vals: [['off', 'hidden'], ['on', 'shown (soon)']] },
     rtabs:    { label: 'Benchmark tabs', vals: [['folder', 'folder'], ['flav', 'folder, other tab lavender'], ['fdeep', 'folder, purple-grey band'], ['fstack', 'folder, other tab behind'], ['fsplit', 'folder, two separate tabs'], ['underline', 'underline'], ['tint', 'tinted band'], ['segment', 'pill switch'], ['purple', 'filled purple']] },
     rlay:     { label: 'Layout', vals: [['card', 'one card (tabs on top)'], ['open', 'pill switch + separate boxes'], ['openleft', 'switch on the left + boxes'], ['openbar', 'full-width switch with a pointer + boxes'], ['openhead', 'big headings as switch + boxes'], ['openrail', 'switch + boxes joined by a purple rail']] },
@@ -68,12 +76,13 @@
     rconcc:   { label: 'Conclusion: colour', vals: [['purple', 'purple'], ['gray', 'grey']] },
     isz:      { label: 'Title text size', range: [0.6, 1.3, 0.05], fmt: function (v) { return (+v).toFixed(2) + '× · ' + Math.round(40 * v) + ' px'; } },
     iwt:      { label: 'Title text weight', vals: [['bold', 'extra bold (as now)'], ['semi', 'semi-bold, like the stacked subtitle'], ['regular', 'regular']] },
+    inib:     { label: 'Initials F E I C E, extra weight', range: [0, 200, 25], fmt: function (v) { return +v ? '+' + v : 'same as text'; } },
     ibr:      { label: 'Title line break', vals: [['for', 'after “for” (two lines)'], ['balance', 'automatic, balanced']] },
     igap:     { label: 'Space after “FEICE:”', range: [0, 40, 1], fmt: function (v) { return v + 'px'; } }
   };
-  var DEF = { title: 'inline', initials: 'on', tfont: 'sans', nav: 'rail', progress: 'equal', base: 'paper', scene: 'learn', mcolor: 'green', contrast: 'data', layers: 'glow', motion: 'on', fs: '0.75', tgap: '-10', fs2: '0.7', tgap2: '6', tsep: 'none', fsi: '0.65', isz: '0.65', iwt: 'semi', ibr: 'for', igap: '0', ctstyle: 'radial', ctease: 'spring', lroute: 'final', sublines: 'two', bstart: 'sidehigh', secgap: 'tight', sechead: 'inline', twidth: 'column', shc: 'violet', shl: '30', sht: '24', shi: '0', simtext: 'full', datahalo: 'soft', datasteps: 'cumul', tnext: 'pill1breathe', ticonr: 'A', ticons: '1', tsnap: 'glide', tsnapat: '25', tglide: '1200', mfig: 'off', mscroll: 'on', mglide: '900', mhint: 'bubblepulse', sumal: 'center', ttrans: 'instant', pmpi: 'after', encbtn: 'on', rtabs: 'folder', rlay: 'card', rtnum: 'on', rcue: 'pulse', rswap: 'slide', rswapms: '600', rcap: 'mine', rbcol: 'under', rbhov: 'hl', rbtone: 'hlup', rconc: 'hl', rconcx: 'full', rconcc: 'purple' };
+  var DEF = { title: 'inline', initials: 'on', tfont: 'sans', nav: 'rail', progress: 'equal', base: 'paper', scene: 'learn', mcolor: 'green', ttop: '30', contrast: 'data', layers: 'glow', motion: 'on', fs: '0.75', tgap: '-10', fs2: '0.7', tgap2: '6', tsep: 'none', fsi: '0.65', isz: '0.65', iwt: 'semi', inib: '150', ibr: 'for', igap: '0', ctstyle: 'radial', ctease: 'spring', lroute: 'final', sublines: 'two', bstart: 'sidehigh', secgap: 'tight', sechead: 'inline', shsep: 'space', twidth: 'column', shc: 'violet', shl: '30', sht: '24', shi: '0', simtext: 'full', datahalo: 'soft', datasteps: 'cumul', tnext: 'pill1breathe', ticonr: 'A', ticons: '1', tsnap: 'glide', tsnapat: '25', tglide: '1200', mfig: 'off', mscroll: 'on', mglide: '900', mhint: 'bubblepulse', panim: 'off', manim: 'off', sumal: 'center', ttrans: 'instant', pmpi: 'after', soon: 'on', axlogo: 'red', homebtn: 'off', paperbtn: 'off', encbtn: 'on', rtabs: 'folder', rlay: 'card', rtnum: 'on', rcue: 'pulse', rswap: 'slide', rswapms: '600', rcap: 'both', rbcol: 'under', rbhov: 'hl', rbtone: 'hlup', rconc: 'hl', rconcx: 'full', rconcc: 'purple' };
   var KEY = 'feice-design-v3';
-  function applyFs() { root.style.setProperty('--fs', state.fs); root.style.setProperty('--tgap', state.tgap); ['fs2', 'tgap2', 'fsi', 'isz', 'igap'].forEach(function (k) { root.style.setProperty('--' + k, state[k]); }); root.style.setProperty('--rsw', state.rswapms + 'ms');
+  function applyFs() { root.style.setProperty('--fs', state.fs); root.style.setProperty('--tgap', state.tgap); ['fs2', 'tgap2', 'fsi', 'isz', 'igap'].forEach(function (k) { root.style.setProperty('--' + k, state[k]); }); root.style.setProperty('--ttop', state.ttop + 'px'); root.style.setProperty('--inib', state.inib); root.style.setProperty('--rsw', state.rswapms + 'ms');
     [['shl', '--shl'], ['sht', '--sht'], ['shi', '--shi']].forEach(function (x) { if (+state[x[0]]) root.style.setProperty(x[1], state[x[0]] + 'px'); else root.style.removeProperty(x[1]); });   // heading sizes: 0 = the design's own
   }
   var state = {};
@@ -88,15 +97,15 @@
   var GROUPS = [
     ['Page', ['theme', 'ttrans', 'base', 'layers', 'motion']],
     ['Title band', ['title', 'tfont', 'sublines', 'initials', 'lroute']],
-    ['Authors & links', ['sumal', 'pmpi', 'encbtn']],
+    ['Authors & links', ['sumal', 'homebtn', 'soon', 'paperbtn', 'axlogo', 'encbtn']],
     ['Title · FEICE above, initials linked', ['fs', 'tgap']],
     ['Title · FEICE above, no links', ['fs2', 'tgap2', 'tsep']],
-    ['Title · FEICE: in title', ['fsi', 'isz', 'iwt', 'ibr', 'igap']],
-    ['Scene in the margins', ['scene', 'bstart', 'mcolor']],
+    ['Title · FEICE: in title', ['fsi', 'isz', 'iwt', 'inib', 'ibr', 'igap']],
+    ['Scene in the margins', ['scene', 'ttop', 'bstart', 'mcolor']],
     ['Navigation', ['nav', 'progress']],
-    ['Sections', ['secgap', 'sechead', 'shc', 'shl', 'sht', 'shi']],
+    ['Sections', ['secgap', 'sechead', 'shsep', 'shc', 'shl', 'sht', 'shi']],
     ['Overview · teaser', ['twidth', 'simtext', 'tnext', 'ticonr', 'ticons', 'tsnap', 'tsnapat', 'tglide']],
-    ['Method', ['mhint', 'mfig', 'mscroll', 'mglide']],
+    ['Method', ['mhint', 'mfig', 'mscroll', 'mglide', 'panim', 'manim']],
     ['Training data', ['datasteps', 'datahalo']],
     ['Results', ['rlay', 'rtabs', 'rtnum', 'rcue', 'rswap', 'rswapms', 'rcap', 'rbcol', 'rbhov', 'rbtone', 'rconc', 'rconcx', 'rconcc']],
     ['Contrastive block', ['contrast', 'ctstyle', 'ctease']]];

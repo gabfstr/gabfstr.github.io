@@ -533,6 +533,20 @@
       var g = host.querySelectorAll('.pg-col')[side === 'c' ? 0 : 1];
       return { g: g, node: g.querySelector('.sg-n[data-t="' + n.t + '"]'), chip: g.querySelector('.pg-chip[data-t="' + n.t + '"]'), row: g.querySelector('.pg-chip[data-t="' + n.t + '"]').parentNode };
     }
+    // hover a tuple (or its graph node): its words light up in the caption, and the node / tuple with it
+    var hovEl = null;
+    function hov(el) {
+      if (el === hovEl) return; hovEl = el;
+      host.querySelectorAll('.pg-chip.hov, .sg-n.hov').forEach(function (x) { x.classList.remove('hov'); });
+      if (!el) { lit(host, null); return; }
+      var col = el.closest('.pg-col'), side = col === host.querySelectorAll('.pg-col')[0] ? 'c' : 'r', t = +el.getAttribute('data-t');
+      var ws = (side === 'c' ? CAND : REF)[t][1];   // every word of the tuple, e.g. elephant + with + skin
+      lit(host, side, ws);
+      var p = col.querySelector('.pg-chip[data-t="' + t + '"]'); if (p) p.classList.add('hov');
+      SG[side].nodes.forEach(function (x) { if (x.w.every(function (w) { return ws.indexOf(w) >= 0; })) { var g = col.querySelector('.sg-n[data-t="' + x.t + '"]'); if (g) g.classList.add('hov'); } });
+    }
+    host.addEventListener('mouseover', function (e) { var el = e.target.closest('.pg-chip.on, .sg-n.on'); hov(el && host.contains(el) ? el : null); });
+    host.addEventListener('mouseleave', function () { hov(null); });
     function reveal(side, n, now) {
       var e = els(side, n), by = {};
       SG[side].nodes.forEach(function (x) { by[x.id] = x; });
@@ -557,6 +571,9 @@
         }, 250 + i * (par ? 520 : 420));
       });
       T.add(function () { lit(host, null); host.querySelectorAll('.now').forEach(function (x) { x.classList.remove('now'); }); }, 250 + seq.length * (par ? 520 : 420) + 300);
+    }, show: function () {   // final state at once (page picker: panim = off)
+      T.clear(); lit(host, null);
+      seq.forEach(function (s) { s.forEach(function (st) { reveal(st[0], st[1], false); }); });
     }, stop: T.clear };
   }
 
@@ -708,6 +725,9 @@
       T.add(function () { m.classList.add('shown'); }, 100);
       T.add(function () { m.classList.add('picked'); }, 1200 * f);
       T.add(function () { res.classList.remove('hid'); m.classList.add('settled'); }, 2000 * f);  // every decision appears at once, then the bottom line
+    }, show: function () {   // final state at once (page picker: manim = off)
+      T.clear(); m.classList.add('noanim'); res.classList.add('noanim'); m.classList.remove('focus', 'pillf');
+      m.classList.add('shown', 'picked', 'settled'); res.classList.remove('hid'); void m.offsetWidth; m.classList.remove('noanim'); res.classList.remove('noanim');
     }, stop: T.clear };
   }
   // detailed: Hungarian on the padded gain matrix (Eq. 9–10)
@@ -847,10 +867,11 @@
     function render() {
       if (cur) cur.stop();
       det.classList.toggle('has-illus', open === 3);
-      det.querySelector('.nd-title').innerHTML = '<span class="mn">' + open + '</span>' + TITLES[open] + ' <span>in detail</span>';
+      det.querySelector('.nd-title').innerHTML = '<span class="mn">' + open + '</span>' + TITLES[open] + ' <span>detail</span>';
       cur = (open === 1 ? nParse : open === 2 ? nEncode : nMatch)(body, o);
-      applyTexts(body); det.classList.toggle('nd-still', open === 2);
-      setTimeout(cur.play, reduce ? 0 : 350);
+      var still = cur.show && document.documentElement.getAttribute(open === 1 ? 'data-panim' : 'data-manim') === 'off';   // page picker: no automatic animation
+      applyTexts(body); det.classList.toggle('nd-still', open === 2 || !!still);
+      if (still) cur.show(); else setTimeout(cur.play, reduce ? 0 : 350);
     }
     function labels() {
       cards.querySelectorAll('.pc-more').forEach(function (b) {
@@ -886,6 +907,7 @@
       if (g) { stopAuto(); showAll(); var s = +(g.dataset.go || g.dataset.c); setOpen(open === s ? 0 : s); }
     });
     det.querySelector('.nd-replay').addEventListener('click', function () { if (cur) cur.play(); });
+    new MutationObserver(function () { if (open === 1 || open === 3) render(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-panim', 'data-manim'] });
     det.querySelectorAll('.nd-handle, .nd-spike').forEach(function (b) { b.addEventListener('click', function () { setOpen(0); }); });
     bar.addEventListener('input', function (e) {
       var r = e.target.closest('input[data-r]'); if (!r) return;

@@ -41,6 +41,8 @@
     var h = document.querySelector('header h1'); if (!h) return 140;
     var nav = document.querySelector('nav.top'), navB = nav && getComputedStyle(nav).display !== 'none' ? nav.offsetHeight : 0;
     var t = h.getBoundingClientRect().top - band.getBoundingClientRect().top;
+    var hd = h.closest('header');   // extra space above the title (picker: ttop) must not move the scene
+    if (hd) t -= Math.max(0, (parseFloat(getComputedStyle(hd).paddingTop) || 0) - 150);
     return Math.max(navB + 90, t);   // keep the bridges below the navbar
   }
   function clearAll() { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(rafId); }
