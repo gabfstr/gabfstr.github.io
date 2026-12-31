@@ -20,7 +20,7 @@
 <script>/* theme before first paint: saved choice, else light (no dark flash while loading) */
 try{document.documentElement.setAttribute('data-theme',localStorage.getItem('feice-theme')||'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
 <script>window.FEICE_FINAL = true;</script>
-<script src="assets/page.js?v=81"></script>
+<script src="assets/page.js?v=87"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/teaser.css?v=19">
@@ -221,6 +221,10 @@ h1 .ini{transition:color .25s}
 .authors a{white-space:nowrap}
 :root:not([data-encbtn="on"]) .enc-btn{display:none}
 :root[data-paperbtn="off"] .paper-btn{display:none}
+/* method detail, parsing: hovering a tuple (or its graph node) lights its words in the caption */
+[data-feice-method] .pg-chip.on, [data-feice-method] .sg-n.on{cursor:default}
+[data-feice-method] .pg-col .pg-chip.hov{box-shadow:0 0 0 3px var(--lav); border-color:var(--purple)}
+[data-feice-method] .pg-col .sg-n.hov rect{stroke-width:3.5; stroke:var(--purple)}
 :root[data-soon="off"] .btn.soon::after{display:none}   /* "soon" badges on the link buttons (picker: soon) */
 .ax-btn .ax-logo{display:none; width:14px; height:16px}   /* arXiv icon (picker: axlogo); glyph from Academicons, SIL OFL 1.1 */
 :root:is([data-axlogo="logo"],[data-axlogo="red"],[data-axlogo="purple"],[data-axlogo="flat"],[data-axlogo="tonal"],[data-axlogo="word"]) .ax-btn .ax-gen{display:none}
@@ -277,6 +281,15 @@ main section > .eyebrow{font-size:var(--shl, 12.5px)} main section > h2{font-siz
 /* E · Method · title on one line */
 :root[data-sechead="inline"] main section > .eyebrow{display:inline; font:800 var(--shl, 28px)/1.25 var(--sans); letter-spacing:-.02em; text-transform:none}
 :root[data-sechead="inline"] main section > .eyebrow::after{content:" · "; color:var(--muted); font-weight:400}
+/* separator between the label and the title in inline section headings (picker: shsep), all sections at once */
+:root[data-sechead="inline"][data-shsep="period"] main section > .eyebrow::after{content:". "; color:inherit; font-weight:inherit}
+:root[data-sechead="inline"][data-shsep="colon"] main section > .eyebrow::after{content:": "; color:inherit; font-weight:inherit}
+:root[data-sechead="inline"][data-shsep="dash"] main section > .eyebrow::after{content:" – "}
+:root[data-sechead="inline"][data-shsep="emdash"] main section > .eyebrow::after{content:" — "}
+:root[data-sechead="inline"][data-shsep="slash"] main section > .eyebrow::after{content:" / "; color:var(--lav)}
+:root[data-sechead="inline"][data-shsep="bullet"] main section > .eyebrow::after{content:" • "; color:var(--purple)}
+:root[data-sechead="inline"][data-shsep="pipe"] main section > .eyebrow::after{content:""; display:inline-block; width:3px; height:.85em; margin:0 .4em 0 .42em; vertical-align:-.06em; background:var(--purple); opacity:.45; border-radius:2px}
+:root[data-sechead="inline"][data-shsep="space"] main section > .eyebrow::after{content:"\2002"}
 :root[data-sechead="inline"] main section > h2{display:inline; font-size:var(--sht, 26px); line-height:1.25}
 :root[data-sechead="inline"] main section > .lede{font-size:var(--shi, 16.5px); margin-top:12px}
 /* F · Method and the title stacked, the same size */
@@ -344,7 +357,7 @@ figcaption b{color:var(--ink)}
   main section.wrap:has([data-feice-method].n-open){transform:none}
   html:has([data-feice-method].n-open) .themebtn.float{display:none}   /* the sheet has its own × in that corner */
   [data-feice-method].n-open .nd-handle, [data-feice-method].n-open .nd-spike{display:none}   /* desktop collapse controls: the sheet closes with its × */
-  [data-feice-method].n-open .nd-title > span:last-child{display:none}   /* “in detail”: the sheet says it already */   /* the selection fix's transform would trap the fixed sheet inside the section */
+  [data-feice-method].n-open .nd-title > span:last-child{display:none}   /* “detail”: the sheet says it already */   /* the selection fix's transform would trap the fixed sheet inside the section */
 }
 [data-feice-method] .m-mini, [data-feice-method] .m-close{display:none}
 @media (max-width:760px){ [data-feice-method].n-open .m-mini, [data-feice-method].n-open .m-close{display:block} }
@@ -788,7 +801,7 @@ document.querySelectorAll('.vec[data-v]').forEach(function (v) {
 </script>
 <script src="assets/common.js?v=33"></script>
 <script src="assets/teaser.js?v=20"></script>
-<script src="assets/method.js?v=16"></script>
+<script src="assets/method.js?v=18"></script>
 <script src="assets/data.js?v=4"></script>
 <script src="assets/results.js?v=2"></script>
 <script>
